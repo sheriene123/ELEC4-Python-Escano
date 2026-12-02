@@ -5,6 +5,7 @@
 
 import csv
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 
 STUDENTS_FILE = Path(__file__).with_name("students.txt")
@@ -18,10 +19,14 @@ def load_students():
         return []
 
 
-def read_average():
+def read_average(current_average=None):
+    prompt = "General average: " if current_average is None else f"General average [{current_average}]: "
     while True:
+        value = input(prompt).strip()
+        if not value and current_average is not None:
+            return current_average
         try:
-            average = float(input("General average: ").strip())
+            average = float(value)
             if 0 <= average <= 100:
                 return f"{average:.2f}"
         except ValueError:
@@ -39,7 +44,7 @@ def read_required(prompt):
 
 def add_student(students):
     student_id = read_required("Student ID: ")
-    if any(record[0].casefold() == student_id.casefold() for record in students):
+    if find_student(students, student_id) is not None:
         print("Student ID already exists.")
         return
 
@@ -64,8 +69,67 @@ def display_students(students):
         print("No student records yet.")
         return
 
-    for student_id, name, section, average in students:
-        print(f"{student_id} | {name} | {section} | Average: {average}")
+    for record in students:
+        display_student(record)
+
+
+def display_student(record):
+    student_id, name, section, average = record
+    print(f"{student_id} | {name} | {section} | Average: {average}")
+
+
+def find_student(students, student_id):
+    for index, record in enumerate(students):
+        if record[0].casefold() == student_id.casefold():
+            return index
+    return None
+
+
+def search_student(students):
+    student_id = read_required("Student ID to search: ")
+    index = find_student(students, student_id)
+    if index is None:
+        print("Student not found.")
+        return
+    display_student(students[index])
+
+
+def save_students(students):
+    # Replace the original only after all updated records have been written.
+    temporary_path = None
+    try:
+        with NamedTemporaryFile(dir=STUDENTS_FILE.parent, delete=False) as temporary:
+            temporary_path = Path(temporary.name)
+        with open(temporary_path, "w", encoding="utf-8", newline="") as destination:
+            csv.writer(destination).writerows(students)
+        temporary_path.replace(STUDENTS_FILE)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+
+
+def update_student(students):
+    student_id = read_required("Student ID to update: ")
+    index = find_student(students, student_id)
+    if index is None:
+        print("Student not found.")
+        return
+
+    current_id, name, section, average = students[index]
+    print("Press Enter to keep the current value.")
+    name = input(f"Full name [{name}]: ").strip() or name
+    section = input(f"Course/section [{section}]: ").strip() or section
+    average = read_average(average)
+    updated_records = students.copy()
+    updated_records[index] = [current_id, name, section, average]
+
+    try:
+        save_students(updated_records)
+    except OSError:
+        print("Could not save the updated student record.")
+        return
+    students[index] = updated_records[index]
+    print("Student record updated.")
 
 
 def main():
@@ -79,7 +143,9 @@ def main():
         print("\n===== Student Information File System =====")
         print("1. Add student")
         print("2. Display all students")
-        print("3. Exit")
+        print("3. Search by student ID")
+        print("4. Update student information")
+        print("5. Exit")
         choice = input("Choose an option: ").strip()
 
         if choice == "1":
@@ -87,10 +153,14 @@ def main():
         elif choice == "2":
             display_students(students)
         elif choice == "3":
+            search_student(students)
+        elif choice == "4":
+            update_student(students)
+        elif choice == "5":
             print("Goodbye!")
             break
         else:
-            print("Invalid menu choice. Please select 1, 2, or 3.")
+            print("Invalid menu choice. Please select 1 to 5.")
 
 
 if __name__ == "__main__":
