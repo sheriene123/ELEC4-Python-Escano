@@ -20,6 +20,7 @@ python set1/p1/p1_grade_calculator.py
 python set1/p2/p2_main.py
 python set1/p3/p3_record_manager.py
 python set1/p4/p4_exceptions.py
+python set2/p5/p5_file_system.py
 ```
 
 ## P1 Run Summary
@@ -54,3 +55,15 @@ and pass/fail status together with the report generation date and time.
 ![P4 terminal output for a missing file](set1/p4/screenshots/p4-file-not-found.png)
 
 ![P4 terminal output for an invalid menu choice](set1/p4/screenshots/p4-invalid-menu-choice.png)
+
+## P5 - Student Information File System
+
+[P5 activity folder](set2/p5) contains the menu-driven student record manager and its sample `students.txt` file.
+
+![P5 terminal output showing saved student records](set2/p5/screenshots/p5-records-saved.png)
+
+![P5 terminal output showing the records after restarting](set2/p5/screenshots/p5-records-reloaded.png)
+
+![P5 terminal output showing a successful record update](set2/p5/screenshots/p5-record-updated.png)
+
+![P5 terminal output showing the updated record found by student ID](set2/p5/screenshots/p5-search-result.png)
