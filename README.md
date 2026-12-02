@@ -20,6 +20,10 @@ python set1/p1/p1_grade_calculator.py
 python set1/p2/p2_main.py
 python set1/p3/p3_record_manager.py
 python set1/p4/p4_exceptions.py
+python set2/p5/p5_file_system.py
+python set2/p6/p6_recursion.py
+python set2/p7/p7_classes.py
+python set2/p8/p8_inheritance.py
 ```
 
 ## P1 Run Summary
@@ -54,3 +58,33 @@ and pass/fail status together with the report generation date and time.
 ![P4 terminal output for a missing file](set1/p4/screenshots/p4-file-not-found.png)
 
 ![P4 terminal output for an invalid menu choice](set1/p4/screenshots/p4-invalid-menu-choice.png)
+
+## P5 - Student Information File System
+
+[P5 activity folder](set2/p5) contains the menu-driven student record manager and its sample `students.txt` file.
+
+![P5 terminal output showing saved student records](set2/p5/screenshots/p5-records-saved.png)
+
+![P5 terminal output showing the records after restarting](set2/p5/screenshots/p5-records-reloaded.png)
+
+![P5 terminal output showing a successful record update](set2/p5/screenshots/p5-record-updated.png)
+
+![P5 terminal output showing the updated record found by student ID](set2/p5/screenshots/p5-search-result.png)
+
+## P6 - Recursion Toolkit
+
+The [P6 activity](set2/p6) demonstrates recursive factorial, Fibonacci, summation, and list search.
+
+![P6 terminal output showing all four recursion operations](set2/p6/screenshots/p6-recursion-demo.png)
+
+## P7 - Student Management System with Classes
+
+The [P7 activity](set2/p7) models students, subjects, and sections and validates updates to private grades.
+
+![P7 terminal output showing the student update, rejected grade, and final roster](set2/p7/screenshots/p7-student-management-demo.png)
+
+## P8 - Inheritance and Polymorphism
+
+The [P8 activity](set2/p8) demonstrates how students and teachers inherit from `Person` and provide their own versions of `introduce()`.
+
+![P8 terminal output showing distinct introductions for Person, Student, and Teacher](set2/p8/screenshots/p8-inheritance-demo.png)

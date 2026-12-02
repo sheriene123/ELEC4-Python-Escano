@@ -1,0 +1,5 @@
+2026-001,Sheriene Mae,BSIT 4C,94.00
+2026-002,sheriene,bsit 4c,89.00
+2026-003,justin,bsit 4c,90.00
+2026-004,balmond,bsit 4c,88.50
+2026-005,miya,bsit 4c,92.00
