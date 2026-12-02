@@ -22,6 +22,7 @@ python set1/p3/p3_record_manager.py
 python set1/p4/p4_exceptions.py
 python set2/p5/p5_file_system.py
 python set2/p6/p6_recursion.py
+python set2/p7/p7_classes.py
 ```
 
 ## P1 Run Summary
@@ -74,3 +75,9 @@ and pass/fail status together with the report generation date and time.
 The [P6 activity](set2/p6) demonstrates recursive factorial, Fibonacci, summation, and list search.
 
 ![P6 terminal output showing all four recursion operations](set2/p6/screenshots/p6-recursion-demo.png)
+
+## P7 - Student Management System with Classes
+
+The [P7 activity](set2/p7) models students, subjects, and sections and validates updates to private grades.
+
+![P7 terminal output showing the student update, rejected grade, and final roster](set2/p7/screenshots/p7-student-management-demo.png)
