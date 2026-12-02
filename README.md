@@ -23,6 +23,7 @@ python set1/p4/p4_exceptions.py
 python set2/p5/p5_file_system.py
 python set2/p6/p6_recursion.py
 python set2/p7/p7_classes.py
+python set2/p8/p8_inheritance.py
 ```
 
 ## P1 Run Summary
@@ -81,3 +82,9 @@ The [P6 activity](set2/p6) demonstrates recursive factorial, Fibonacci, summatio
 The [P7 activity](set2/p7) models students, subjects, and sections and validates updates to private grades.
 
 ![P7 terminal output showing the student update, rejected grade, and final roster](set2/p7/screenshots/p7-student-management-demo.png)
+
+## P8 - Inheritance and Polymorphism
+
+The [P8 activity](set2/p8) demonstrates how students and teachers inherit from `Person` and provide their own versions of `introduce()`.
+
+![P8 terminal output showing distinct introductions for Person, Student, and Teacher](set2/p8/screenshots/p8-inheritance-demo.png)
