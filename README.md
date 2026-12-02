@@ -21,6 +21,7 @@ python set1/p2/p2_main.py
 python set1/p3/p3_record_manager.py
 python set1/p4/p4_exceptions.py
 python set2/p5/p5_file_system.py
+python set2/p6/p6_recursion.py
 ```
 
 ## P1 Run Summary
@@ -67,3 +68,9 @@ and pass/fail status together with the report generation date and time.
 ![P5 terminal output showing a successful record update](set2/p5/screenshots/p5-record-updated.png)
 
 ![P5 terminal output showing the updated record found by student ID](set2/p5/screenshots/p5-search-result.png)
+
+## P6 - Recursion Toolkit
+
+The [P6 activity](set2/p6) demonstrates recursive factorial, Fibonacci, summation, and list search.
+
+![P6 terminal output showing all four recursion operations](set2/p6/screenshots/p6-recursion-demo.png)
