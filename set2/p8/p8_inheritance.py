@@ -22,12 +22,29 @@ class Student(Person):
         return f"{super().introduce()} I'm a student in {self.section}."
 
 
+class Teacher(Person):
+    def __init__(self, name, age, subject):
+        super().__init__(name, age)
+        self.subject = subject
+
+    def introduce(self):
+        return f"{super().introduce()} I teach {self.subject}."
+
+
 def main():
     person = Person("Alex Reyes", 25)
     student = Student("Ana Santos", 21, "IV-BSIT C")
-    print(person.introduce())
-    print(student.introduce())
+    teacher = Teacher("Marco Cruz", 34, "Python Programming")
+    people = [person, student, teacher]
+    for member in people:
+        print(member.introduce())
 
 
 if __name__ == "__main__":
     main()
+
+
+# Student and Teacher inherit the name and age attributes from Person.
+# Both child classes call the parent constructor with super().
+# The loop demonstrates polymorphism by calling introduce() on each object.
+# Python runs the version of introduce() defined by that object's class.
